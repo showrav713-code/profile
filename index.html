@@ -96,6 +96,12 @@ nav .btn{padding:9px 16px;font-size:.8rem}
 .hi .btns{display:flex;gap:8px;margin-top:16px;flex-wrap:wrap}
 .facts{text-align:right;display:grid;gap:12px}
 .facts div{font-family:Anton,sans-serif;font-size:2.2rem;line-height:1}
+.facts .big-fact::after{content:"";display:block;margin:18px 0 4px auto;width:100%;height:2px;background:linear-gradient(90deg,transparent,var(--ink));position:relative}
+.facts .big-fact{position:relative;padding-bottom:4px}
+.facts .big-fact + div{position:relative}
+.facts .big-fact + div::before{content:"✦";position:absolute;right:-2px;top:-30px;font-size:.9rem;color:var(--acc);font-family:Inter}
+.facts .big-fact{font-size:clamp(3.6rem,6.4vw,6.2rem);color:var(--acc);text-shadow:0 10px 40px rgba(255,75,31,.35)}
+.facts .big-fact small{font-size:.8rem;font-weight:700;color:var(--ink);letter-spacing:.16em}
 .facts small{display:block;font-family:Inter;font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-top:4px}
 .scroll{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);z-index:3;font-size:.66rem;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
 
@@ -223,7 +229,7 @@ footer{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;paddin
   .hero-bot{margin-top:-70px}
   .scroll{display:none}
   .hero-bot{flex-direction:column;align-items:stretch}
-  .facts{display:none}
+  .facts{display:grid;text-align:left;grid-template-columns:auto auto;align-items:end;gap:20px}.facts .big-fact{font-size:3.4rem}
   .hi{max-width:none}
   .svcs{grid-template-columns:1fr}.svc{min-height:0}
   .arch{grid-template-columns:1fr}
@@ -265,7 +271,7 @@ footer{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;paddin
       <div class="btns"><a class="btn fill mag" href="#work">See my work <span class="ar">→</span></a><a class="btn line mag" href="#services">Services</a></div>
     </div>
     <div class="facts">
-      <div>$2.4M+<small>Ad spend managed</small></div>
+      <div class="big-fact">$2.4M+<small>Ad spend managed</small></div>
       <div>15+<small>Brands worked with</small></div>
     </div>
   </div>

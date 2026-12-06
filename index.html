@@ -74,18 +74,18 @@ nav .btn{padding:9px 16px;font-size:.8rem}
 
 /* hero */
 .hero{position:relative;min-height:100svh;padding-top:84px;display:flex;flex-direction:column;overflow:hidden}
-.hero-top{display:flex;justify-content:space-between;gap:20px;padding-top:18px}
-.giant{position:absolute;left:0;right:0;top:20%;text-align:center;font-size:clamp(4.2rem,15.6vw,16.5rem);z-index:1;pointer-events:none;user-select:none}
+.hero-top{display:flex;justify-content:flex-end;gap:20px;padding-top:18px}
+.giant{position:relative;margin-top:clamp(14px,3vh,40px);text-align:center;font-size:clamp(4.2rem,min(15.2vw,14.5rem,calc((100svh - 510px) / 1.75)),14.5rem);white-space:nowrap;z-index:1;pointer-events:none;user-select:none}
 .giant .ln{display:block;overflow:hidden}
 .giant .ln span{display:inline-block;transform:translateY(105%);transition:transform 1.1s cubic-bezier(.2,.8,.1,1)}
 .giant .ln.two span{color:transparent;-webkit-text-stroke:1.5px var(--ink)}
 .loaded .giant .ln span{transform:none}
 .loaded .giant .ln.two span{transition-delay:.12s}
-.me{position:absolute;left:calc(50% + 20px);bottom:0;width:min(30vw,400px);transform:translateX(-50%);z-index:2;filter:drop-shadow(0 30px 40px rgba(0,0,0,.18));opacity:0;transition:opacity 1.2s .4s}
+.me{position:absolute;left:calc(50% + 45px);top:calc(100svh - min(30vw,400px) * 1.1143);width:min(30vw,400px);transform:translateX(-50%);z-index:2;filter:drop-shadow(0 30px 40px rgba(0,0,0,.18));opacity:0;transition:opacity 1.2s .4s}
 .loaded .me{opacity:1}
 .me img{width:100%;height:auto}
-.hero-bot{position:relative;z-index:3;margin-top:auto;display:flex;justify-content:space-between;align-items:flex-end;gap:24px;padding-bottom:36px}
-.hi{max-width:360px;background:color-mix(in srgb,var(--bg) 70%,transparent);backdrop-filter:blur(10px);border:1px solid var(--line);border-radius:22px;padding:22px}
+.hero-bot{position:relative;z-index:3;margin-top:auto;padding-top:18px;display:flex;justify-content:space-between;align-items:flex-end;gap:24px;padding-bottom:36px}
+.hi{max-width:410px;background:color-mix(in srgb,var(--bg) 70%,transparent);backdrop-filter:blur(10px);border:1px solid var(--line);border-radius:22px;padding:22px}
 .hi h1{font-size:1.55rem;line-height:1.15;font-weight:700;letter-spacing:-.02em}
 .role{display:inline-block;margin-top:10px;position:relative;height:42px;overflow:hidden;border-radius:10px}
 .role span{position:absolute;left:0;top:0;white-space:nowrap;background:var(--ink);color:var(--bg);padding:8px 16px;border-radius:10px;font-weight:700;font-size:1.15rem;transition:transform .7s cubic-bezier(.7,0,.2,1);transform:translateY(105%)}
@@ -158,7 +158,7 @@ html:not(.dark) .cell.pop{background:rgba(0,0,0,.03)}
 .count{display:flex;gap:40px;flex-wrap:wrap}
 .count div{font-family:Anton,sans-serif;font-size:3.4rem;line-height:1}
 .count small{display:block;font-family:Inter;font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
-#brands .count{padding:40px 0 70px}
+#brands .lgrid{margin-bottom:90px}
 #brands .count div{color:var(--ink)}
 /* archive */
 #work{overflow:hidden}
@@ -226,7 +226,7 @@ footer{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;paddin
 }
 @media(max-width:640px){
   .giant{position:relative;top:auto;margin-top:34px}
-  .me{position:relative;transform:none!important;width:74vw;margin:10px auto 0;left:4vw}
+  .me{position:relative;top:auto;transform:none!important;width:74vw;margin:10px auto 0;left:4vw}
   .hero-bot{margin-top:-70px}
   .scroll{display:none}
   .hero-bot{flex-direction:column;align-items:stretch}
@@ -259,7 +259,6 @@ footer{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;paddin
 
 <header class="hero wrap" id="top">
   <div class="hero-top">
-    <span class="tag">Portfolio <b>/</b> 2026 <b>·</b> Vibe-coded with AI ✦</span>
     <span class="tag">Media Buying · Shopify · Tracking · Code</span>
   </div>
   <h2 class="giant d" aria-hidden="true" id="giant"><span class="ln"><span>Scale · Track</span></span><span class="ln two"><span>&amp; Build</span></span></h2>
@@ -309,9 +308,6 @@ footer{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;paddin
     <div class="lrow rev" style="--sp:38s"><div class="cell"><img src="logos/colin.png" alt="Colin logo" loading="lazy"></div><div class="cell"><img src="logos/vanish.png" alt="Vanish logo" loading="lazy"></div><div class="cell"><img src="logos/trix.png" alt="Trix logo" loading="lazy"></div><div class="cell"><img src="logos/robi.png" alt="Robi logo" loading="lazy"></div><div class="cell"><img src="logos/asianpaints.png" alt="Asian Paints logo" loading="lazy"></div></div>
     <div class="lrow" style="--sp:52s"><div class="cell"><img class="lt-only" src="logos/oudera-light.png" alt="Oudéra Perfumes logo" loading="lazy"><img class="dk-only" src="logos/oudera.png" alt="" loading="lazy"></div><div class="cell"><b class="wm">SHAIN</b></div><div class="cell"><img class="lt-only" src="logos/smartnest-light.png" alt="Smart Nest logo" loading="lazy"><img class="dk-only" src="logos/smartnest.png" alt="" loading="lazy"></div><div class="cell"><img src="logos/alharamain.png" alt="Al Haramain Attar Centre logo" loading="lazy"></div><div class="cell"><img src="logos/pokamaro.png" alt="Poka Maro logo" loading="lazy"></div><div class="cell"><img src="logos/carup.png" alt="Carup logo" loading="lazy"></div></div>
   </div>
-<div class="wrap"><div class="count rv">
-  <div>$2.4M+<small>Ad spend managed</small></div><div>15+<small>Brands</small></div><div>2<small>Shopify stores built</small></div><div>3<small>Tracking setups</small></div><div>1st<small>Vibe-coded site: this one</small></div>
-</div></div>
 </section>
 
 <section id="work">

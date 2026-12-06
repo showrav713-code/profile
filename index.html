@@ -132,16 +132,19 @@ section{padding:clamp(80px,11vw,150px) 0;position:relative}
 .svc li{font-size:.72rem;border:1px solid rgba(255,255,255,.2);padding:5px 10px;border-radius:99px}
 
 /* brands */
-#brands{background:#0b0b0b;color:#efeee9;padding-bottom:0}
-#brands .head p,#brands .count small{color:#8f8e88}
-.lgrid{border-top:1px solid rgba(255,255,255,.1);overflow:hidden;mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent);-webkit-mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent)}
-.lrow{display:flex;width:max-content;border-bottom:1px solid rgba(255,255,255,.1);animation:mq var(--sp,48s) linear infinite}
+#brands{background:var(--bg);color:var(--ink);padding-bottom:0}
+#brands .head p,#brands .count small{color:var(--muted)}
+.lgrid{border-top:1px solid var(--line);overflow:hidden;mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent);-webkit-mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent)}
+.lrow{display:flex;width:max-content;border-bottom:1px solid var(--line);animation:mq var(--sp,48s) linear infinite}
 .lrow.rev{animation-direction:reverse}
 .lgrid:hover .lrow{animation-play-state:paused}
-.cell{width:clamp(170px,19vw,260px);height:clamp(130px,13vw,180px);flex:none;border-right:1px solid rgba(255,255,255,.1);display:flex;align-items:center;justify-content:center;position:relative;transition:background .5s}
+.cell{width:clamp(170px,19vw,260px);height:clamp(130px,13vw,180px);flex:none;border-right:1px solid var(--line);display:flex;align-items:center;justify-content:center;position:relative;transition:background .5s}
 .cell::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% 50%,rgba(255,75,31,.28),transparent 65%);opacity:0;transition:opacity .5s}
 .cell img{max-width:62%;max-height:62%;object-fit:contain;position:relative;transition:transform .6s cubic-bezier(.2,.8,.1,1),filter .6s;filter:drop-shadow(0 6px 18px rgba(0,0,0,.5))}
-.cell .wm{font-family:Anton,sans-serif;font-size:2rem;letter-spacing:.2em;color:#efeee9;position:relative}
+.cell .wm{font-family:Anton,sans-serif;font-size:2rem;letter-spacing:.2em;color:var(--ink);position:relative}
+.cell .dk-only{display:none}html.dark .cell .dk-only{display:block}html.dark .cell .lt-only{display:none}
+html:not(.dark) .cell img{filter:drop-shadow(0 6px 14px rgba(0,0,0,.12))}
+html:not(.dark) .cell.pop{background:rgba(0,0,0,.03)}
 .cell:hover::before,.cell.pop::before{opacity:1}
 .cell:hover img,.cell.pop img{transform:scale(1.14) rotate(-3deg)}
 .cell.pop{background:rgba(255,255,255,.03)}
@@ -149,7 +152,7 @@ section{padding:clamp(80px,11vw,150px) 0;position:relative}
 .count div{font-family:Anton,sans-serif;font-size:3.4rem;line-height:1}
 .count small{display:block;font-family:Inter;font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
 #brands .count{padding:40px 0 70px}
-#brands .count div{color:#efeee9}
+#brands .count div{color:var(--ink)}
 /* archive */
 #work{overflow:hidden}
 .ghost{position:absolute;left:0;right:0;top:50%;transform:translateY(-40%);text-align:center;font-size:clamp(5rem,17vw,18rem);color:transparent;-webkit-text-stroke:1px var(--line);pointer-events:none;white-space:nowrap}
@@ -299,7 +302,7 @@ footer{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;paddin
   <div class="lgrid rv">
     <div class="lrow" style="--sp:46s"><div class="cell"><img src="logos/dettol.png" alt="Dettol logo" loading="lazy"></div><div class="cell"><img src="logos/harpic.png" alt="Harpic logo" loading="lazy"></div><div class="cell"><img src="logos/veet.png" alt="Veet logo" loading="lazy"></div><div class="cell"><img src="logos/lizol.png" alt="Lizol logo" loading="lazy"></div><div class="cell"><img src="logos/mortein.png" alt="Mortein logo" loading="lazy"></div></div>
     <div class="lrow rev" style="--sp:38s"><div class="cell"><img src="logos/colin.png" alt="Colin logo" loading="lazy"></div><div class="cell"><img src="logos/vanish.png" alt="Vanish logo" loading="lazy"></div><div class="cell"><img src="logos/trix.png" alt="Trix logo" loading="lazy"></div><div class="cell"><img src="logos/robi.png" alt="Robi logo" loading="lazy"></div><div class="cell"><img src="logos/asianpaints.png" alt="Asian Paints logo" loading="lazy"></div></div>
-    <div class="lrow" style="--sp:52s"><div class="cell"><img src="logos/oudera.png" alt="Oudéra Perfumes logo" loading="lazy"></div><div class="cell"><b class="wm">SHAIN</b></div><div class="cell"><img src="logos/smartnest.png" alt="Smart Nest logo" loading="lazy"></div><div class="cell"><img src="logos/alharamain.png" alt="Al Haramain Attar Centre logo" loading="lazy"></div><div class="cell"><img src="logos/pokamaro.png" alt="Poka Maro logo" loading="lazy"></div></div>
+    <div class="lrow" style="--sp:52s"><div class="cell"><img src="logos/oudera.png" alt="Oudéra Perfumes logo" loading="lazy"></div><div class="cell"><b class="wm">SHAIN</b></div><div class="cell"><img class="lt-only" src="logos/smartnest-light.png" alt="Smart Nest logo" loading="lazy"><img class="dk-only" src="logos/smartnest.png" alt="" loading="lazy"></div><div class="cell"><img src="logos/alharamain.png" alt="Al Haramain Attar Centre logo" loading="lazy"></div><div class="cell"><img src="logos/pokamaro.png" alt="Poka Maro logo" loading="lazy"></div></div>
   </div>
 <div class="wrap"><div class="count rv">
   <div>$2.4M+<small>Ad spend managed</small></div><div>15+<small>Brands</small></div><div>FMCG<small>Reckitt Bangladesh</small></div><div>Telco<small>Robi</small></div><div>D2C<small>Local brands</small></div>

@@ -132,20 +132,24 @@ section{padding:clamp(80px,11vw,150px) 0;position:relative}
 .svc li{font-size:.72rem;border:1px solid rgba(255,255,255,.2);padding:5px 10px;border-radius:99px}
 
 /* brands */
-.logos-mq{display:grid;gap:14px;overflow:hidden;mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
-.row{display:flex;gap:14px;width:max-content;animation:mq 40s linear infinite}
-.row.rev{animation-direction:reverse}
-.logos-mq:hover .row{animation-play-state:paused}
-.lt{width:180px;height:180px;flex:none;background:var(--tile);border-radius:24px;display:flex;align-items:center;justify-content:center;padding:22px;border:1px solid var(--line);transition:transform .4s}
-.lt:hover{transform:scale(1.06) rotate(-2deg)}
-.lt img{max-width:100%;max-height:100%;object-fit:contain}
-.lt.dk{background:#16110e;padding:12px}
-.lt.full{padding:0;overflow:hidden}.lt.full img{width:100%;height:100%;object-fit:cover;max-width:none;max-height:none}
-.lt .wm{font-family:Anton,sans-serif;font-size:2rem;letter-spacing:.18em;color:#111}
-.count{display:flex;gap:40px;margin-top:40px;flex-wrap:wrap}
+#brands{background:#0b0b0b;color:#efeee9;padding-bottom:0}
+#brands .head p,#brands .count small{color:#8f8e88}
+.lgrid{border-top:1px solid rgba(255,255,255,.1);overflow:hidden;mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent);-webkit-mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent)}
+.lrow{display:flex;width:max-content;border-bottom:1px solid rgba(255,255,255,.1);animation:mq var(--sp,48s) linear infinite}
+.lrow.rev{animation-direction:reverse}
+.lgrid:hover .lrow{animation-play-state:paused}
+.cell{width:clamp(170px,19vw,260px);height:clamp(130px,13vw,180px);flex:none;border-right:1px solid rgba(255,255,255,.1);display:flex;align-items:center;justify-content:center;position:relative;transition:background .5s}
+.cell::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% 50%,rgba(255,75,31,.28),transparent 65%);opacity:0;transition:opacity .5s}
+.cell img{max-width:62%;max-height:62%;object-fit:contain;position:relative;transition:transform .6s cubic-bezier(.2,.8,.1,1),filter .6s;filter:drop-shadow(0 6px 18px rgba(0,0,0,.5))}
+.cell .wm{font-family:Anton,sans-serif;font-size:2rem;letter-spacing:.2em;color:#efeee9;position:relative}
+.cell:hover::before,.cell.pop::before{opacity:1}
+.cell:hover img,.cell.pop img{transform:scale(1.14) rotate(-3deg)}
+.cell.pop{background:rgba(255,255,255,.03)}
+.count{display:flex;gap:40px;flex-wrap:wrap}
 .count div{font-family:Anton,sans-serif;font-size:3.4rem;line-height:1}
 .count small{display:block;font-family:Inter;font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
-
+#brands .count{padding:40px 0 70px}
+#brands .count div{color:#efeee9}
 /* archive */
 #work{overflow:hidden}
 .ghost{position:absolute;left:0;right:0;top:50%;transform:translateY(-40%);text-align:center;font-size:clamp(5rem,17vw,18rem);color:transparent;-webkit-text-stroke:1px var(--line);pointer-events:none;white-space:nowrap}
@@ -220,7 +224,6 @@ footer{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;paddin
   .hi{max-width:none}
   .svcs{grid-template-columns:1fr}.svc{min-height:0}
   .arch{grid-template-columns:1fr}
-  .lt{width:130px;height:130px}
   .proc{grid-template-columns:1fr}
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}.giant .ln span{transform:none}.me{opacity:1}}
@@ -293,42 +296,11 @@ footer{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;paddin
     <p class="rv">From Bangladesh's biggest FMCG and telco brands to fast-growing local businesses.</p>
   </div>
 </div>
-  <!-- Logo gulo logos/ folder e. Notun logo dite: logos/ e file rekhe dui row tei ekta .lt copy korun -->
-  <div class="logos-mq rv">
-    <div class="row">
-      <div class="lt"><img src="logos/dettol.png" alt="Dettol logo"></div>
-      <div class="lt"><img src="logos/harpic.png" alt="Harpic logo"></div>
-      <div class="lt"><img src="logos/veet.png" alt="Veet logo"></div>
-      <div class="lt"><img src="logos/lizol.png" alt="Lizol logo"></div>
-      <div class="lt"><img src="logos/mortein.png" alt="Mortein logo"></div>
-      <div class="lt"><img src="logos/colin.png" alt="Colin logo"></div>
-      <div class="lt"><img src="logos/vanish.png" alt="Vanish logo"></div>
-      <div class="lt"><img src="logos/trix.png" alt="Trix logo"></div>
-      <div class="lt" aria-hidden="true"><img src="logos/dettol.png" alt=""></div>
-      <div class="lt" aria-hidden="true"><img src="logos/harpic.png" alt=""></div>
-      <div class="lt" aria-hidden="true"><img src="logos/veet.png" alt=""></div>
-      <div class="lt" aria-hidden="true"><img src="logos/lizol.png" alt=""></div>
-      <div class="lt" aria-hidden="true"><img src="logos/mortein.png" alt=""></div>
-      <div class="lt" aria-hidden="true"><img src="logos/colin.png" alt=""></div>
-      <div class="lt" aria-hidden="true"><img src="logos/vanish.png" alt=""></div>
-      <div class="lt" aria-hidden="true"><img src="logos/trix.png" alt=""></div>
-    </div>
-    <div class="row rev">
-      <div class="lt"><img src="logos/robi.png" alt="Robi logo"></div>
-      <div class="lt"><img src="logos/asianpaints.png" alt="Asian Paints logo"></div>
-      <div class="lt dk"><img src="logos/oudera.png" alt="Oudéra Perfumes logo"></div>
-      <div class="lt"><b class="wm">SHAIN</b></div>
-      <div class="lt"><img src="logos/smartnest.jpg" alt="Smart Nest logo"></div>
-      <div class="lt full"><img src="logos/alharamain.jpg" alt="Al Haramain Attar Centre logo"></div>
-      <div class="lt"><img src="logos/pokamaro.png" alt="Poka Maro logo"></div>
-      <div class="lt" aria-hidden="true"><img src="logos/robi.png" alt=""></div>
-      <div class="lt" aria-hidden="true"><img src="logos/asianpaints.png" alt=""></div>
-      <div class="lt dk" aria-hidden="true"><img src="logos/oudera.png" alt=""></div>
-      <div class="lt" aria-hidden="true"><b class="wm">SHAIN</b></div>
-      <div class="lt" aria-hidden="true"><img src="logos/smartnest.jpg" alt=""></div>
-      <div class="lt full" aria-hidden="true"><img src="logos/alharamain.jpg" alt=""></div>
-      <div class="lt" aria-hidden="true"><img src="logos/pokamaro.png" alt=""></div>
-    </div>
+  <!-- Logo gulo logos/ folder e (transparent PNG). Notun logo dite: logos/ e file rekhe jekono .lrow e ekta .cell add korun -->
+  <div class="lgrid rv">
+    <div class="lrow" style="--sp:46s"><div class="cell"><img src="logos/dettol.png" alt="Dettol logo" loading="lazy"></div><div class="cell"><img src="logos/harpic.png" alt="Harpic logo" loading="lazy"></div><div class="cell"><img src="logos/veet.png" alt="Veet logo" loading="lazy"></div><div class="cell"><img src="logos/lizol.png" alt="Lizol logo" loading="lazy"></div><div class="cell"><img src="logos/mortein.png" alt="Mortein logo" loading="lazy"></div></div>
+    <div class="lrow rev" style="--sp:38s"><div class="cell"><img src="logos/colin.png" alt="Colin logo" loading="lazy"></div><div class="cell"><img src="logos/vanish.png" alt="Vanish logo" loading="lazy"></div><div class="cell"><img src="logos/trix.png" alt="Trix logo" loading="lazy"></div><div class="cell"><img src="logos/robi.png" alt="Robi logo" loading="lazy"></div><div class="cell"><img src="logos/asianpaints.png" alt="Asian Paints logo" loading="lazy"></div></div>
+    <div class="lrow" style="--sp:52s"><div class="cell"><img src="logos/oudera.png" alt="Oudéra Perfumes logo" loading="lazy"></div><div class="cell"><b class="wm">SHAIN</b></div><div class="cell"><img src="logos/smartnest.png" alt="Smart Nest logo" loading="lazy"></div><div class="cell"><img src="logos/alharamain.png" alt="Al Haramain Attar Centre logo" loading="lazy"></div><div class="cell"><img src="logos/pokamaro.png" alt="Poka Maro logo" loading="lazy"></div></div>
   </div>
 <div class="wrap"><div class="count rv">
   <div>15+<small>Brands</small></div><div>FMCG<small>Reckitt Bangladesh</small></div><div>Telco<small>Robi</small></div><div>D2C<small>Local brands</small></div>
@@ -348,7 +320,7 @@ footer{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;paddin
       <article class="ac a2 rv" data-cur="VIEW"><div class="vis" style="background:linear-gradient(135deg,#ff7a1a,#d7261e)"><img src="logos/mortein.png" alt="Reckitt"><b>Meta · TikTok</b></div><div class="tx"><small>Reckitt</small><h3>Beat the Heat Champion</h3></div></article>
       <article class="ac a3 rv" data-cur="VIEW"><div class="vis" style="background:linear-gradient(135deg,#1d4fb8,#0c2363)"><img src="logos/harpic.png" alt="Harpic"><b>Meta · YouTube</b></div><div class="tx"><small>Harpic · Reckitt</small><h3>Skondhokata Horror Story</h3></div></article>
       <article class="ac a4 rv" data-cur="VIEW"><div class="vis" style="background:linear-gradient(135deg,#2a2118,#0c0907)"><img src="logos/oudera.png" alt="Oudéra Perfumes" style="background:#16110e"><b>Meta · Reels</b></div><div class="tx"><small>Oudéra Perfumes</small><h3>Reels &amp; Meta campaigns for a perfume brand</h3></div></article>
-      <article class="ac a5 rv" data-cur="VIEW"><div class="vis" style="background:linear-gradient(135deg,#2f6bff,#0b2f8a)"><img src="logos/smartnest.jpg" alt="Smart Nest"><b>Meta · Shopify</b></div><div class="tx"><small>Smart Nest</small><h3>Ads and store for a smart-home brand</h3></div></article>
+      <article class="ac a5 rv" data-cur="VIEW"><div class="vis" style="background:linear-gradient(135deg,#2f6bff,#0b2f8a)"><img src="logos/smartnest.png" alt="Smart Nest"><b>Meta · Shopify</b></div><div class="tx"><small>Smart Nest</small><h3>Ads and store for a smart-home brand</h3></div></article>
     </div>
   </div>
 </section>
@@ -419,6 +391,9 @@ function tick(){d.getElementById("time").textContent=new Date().toLocaleTimeStri
 var rs=d.querySelectorAll("#role span"),ri=0,role=d.getElementById("role");
 role.style.width=Math.max.apply(null,[].map.call(rs,function(s){return s.offsetWidth}))+"px";
 if(!reduce)setInterval(function(){var a=rs[ri];a.classList.remove("on");a.classList.add("out");ri=(ri+1)%rs.length;var b=rs[ri];b.classList.remove("out");void b.offsetWidth;b.classList.add("on");setTimeout(function(){a.classList.remove("out")},750)},2200);
+// logo grid: fill tracks + random highlight
+d.querySelectorAll(".lrow").forEach(function(r){var c=r.innerHTML;r.innerHTML=c+c+c+c;[].slice.call(r.children,r.children.length/4).forEach(function(x){x.setAttribute("aria-hidden","true")})});
+if(!reduce){var cells=d.querySelectorAll(".cell");setInterval(function(){var c=cells[Math.floor(Math.random()*cells.length)];c.classList.add("pop");setTimeout(function(){c.classList.remove("pop")},1400)},650)}
 // reveal
 var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}})},{threshold:.12});
 d.querySelectorAll(".rv").forEach(function(el){var i=[].indexOf.call(el.parentNode.children,el);el.style.transitionDelay=(Math.min(i,4)*.08)+"s";io.observe(el)});

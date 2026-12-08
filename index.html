@@ -229,7 +229,8 @@ footer{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;paddin
   .giant{position:relative;top:auto;margin-top:34px}
   .me{position:relative;top:auto;transform:none!important;width:74vw;margin:10px auto 0;left:4vw}
   .me{margin-top:-34px}
-  .hero-bot{margin-top:-70px}
+  .me img{-webkit-mask-image:linear-gradient(#000 82%,transparent);mask-image:linear-gradient(#000 82%,transparent)}
+  .hero-bot{margin-top:0;padding-top:28px}
   .scroll{display:none}
   .hero-bot{flex-direction:column;align-items:stretch}
   .facts{display:grid;text-align:left;grid-template-columns:auto auto;align-items:end;gap:20px}.facts .big-fact{font-size:3.4rem}
@@ -237,6 +238,21 @@ footer{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;paddin
   .svcs{grid-template-columns:1fr}.svc{min-height:0}
   .arch{grid-template-columns:1fr}
   .proc{grid-template-columns:1fr}
+}
+/* tall portrait screens wider than 640px (tablets, in-app/desktop-mode phone browsers): stack photo under the text, no full-screen hero */
+@media(min-width:641px) and (max-aspect-ratio:4/5){
+  .hero{min-height:0}
+  .me{position:relative;top:auto;left:3vw;transform:none!important;width:min(56vw,560px)!important;margin:-5vw auto 0}
+  .hero-bot{margin-top:0;padding-top:28px}
+  .me img{-webkit-mask-image:linear-gradient(#000 82%,transparent);mask-image:linear-gradient(#000 82%,transparent)}
+  .scroll{display:none}
+}
+/* phones + tall screens: photo stays pinned and blurs while the intro card and stats slide up over it */
+@media(max-width:640px),(min-width:641px) and (max-aspect-ratio:4/5){
+  .hero{overflow:clip}
+  .me{position:sticky!important}
+  .me img{transition:filter .15s linear}
+  .facts{background:color-mix(in srgb,var(--bg) 70%,transparent);backdrop-filter:blur(10px);border:1px solid var(--line);border-radius:22px;padding:18px 22px}
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}.giant .ln span{transform:none}.me{opacity:1}}
 </style>
@@ -266,13 +282,13 @@ footer{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;paddin
   <h2 class="giant d" aria-hidden="true" id="giant"><span class="ln"><span>Scale · Track</span></span><span class="ln two"><span>&amp; Build</span></span></h2>
   <div class="me" id="me"><img src="me-cutout.png" alt="Md Shadath Hossain, media buyer, Shopify developer and tracking expert in Dhaka" width="700" height="780"></div>
   <div class="hero-bot">
-    <div class="hi">
+    <div class="hi rv">
       <h1>Hi, I'm Shadath.<br>I am a</h1>
       <div class="role" id="role"><span class="on">Media Buyer</span><span>Shopify Developer</span><span>Tracking Expert</span><span>Vibe Coder</span></div>
       <p>I buy media that sells, with over $2.4M in ad spend managed for brands like Reckitt Benckiser, Robi Axiata and Asian Paints. I also build Shopify stores, set up tracking you can trust and vibe code websites with AI. Like this one.</p>
       <div class="btns"><a class="btn fill mag" href="#work">See my work <span class="ar">→</span></a><a class="btn line mag" href="#services">Services</a></div>
     </div>
-    <div class="facts">
+    <div class="facts rv">
       <div class="big-fact">$2.4M+<small>Ad spend managed</small></div>
       <div>15+<small>Brands worked with</small></div>
     </div>
@@ -398,6 +414,25 @@ function onScroll(){nav.classList.toggle("solid",scrollY>40);var y=scrollY+200;l
   if(!reduce){var g=d.getElementById("giant"),m=d.getElementById("me");if(scrollY<innerHeight&&innerWidth>640){g.style.transform="translateY("+scrollY*.35+"px)";m.style.transform="translateX(-50%) translateY("+scrollY*.12+"px)"}
   if(innerWidth>1000)d.querySelectorAll(".ac").forEach(function(c,k){var r=c.getBoundingClientRect(),p=(r.top+r.height/2-innerHeight/2)/innerHeight;p=Math.max(-1,Math.min(1,p));c.style.translate="0 "+(p*(k%2?-50:35))+"px"})}}
 addEventListener("scroll",onScroll,{passive:true});onScroll();
+// hero photo: start right under the outline line so the big text overlaps it, end at the bottom of the screen (no gap on big monitors)
+var meBox=d.getElementById("me"),hero=d.querySelector(".hero"),ln2=d.querySelector(".giant .ln.two");var giant=d.getElementById("giant"),heroBot=d.querySelector(".hero-bot");
+var stackMq=matchMedia("(max-width:640px),(max-aspect-ratio:4/5)");
+var lastW=0;
+function fitMe(e){if(stackMq.matches){
+// phones/tall screens: first screen = big text + whole photo, intro card and stats come after the first scroll
+if(e&&e.type=="resize"&&innerWidth==lastW)return;lastW=innerWidth;meBox.style.top="";giant.style.marginTop="";heroBot.style.marginTop="";
+var t=meBox.getBoundingClientRect().top+scrollY,w=Math.max(Math.min((innerHeight-t)/1.1143,innerWidth*.96),innerWidth*.5);
+meBox.style.setProperty("width",w+"px","important");meBox.style.left=w>innerWidth*.85?"0px":"";
+// screen taller than text+photo: centre them in the first screen and keep the card below the fold
+var spare=innerHeight-(meBox.getBoundingClientRect().top+scrollY+w*1.1143);
+if(spare>0){giant.style.marginTop=(parseFloat(getComputedStyle(giant).marginTop)+spare*.4)+"px";heroBot.style.marginTop=(spare*.6)+"px"}
+meBox.style.top=(meBox.getBoundingClientRect().top+scrollY)+"px";blurMe();return}
+meBox.style.removeProperty("width");meBox.style.left="";giant.style.marginTop="";heroBot.style.marginTop="";lastW=0;
+var hr=hero.getBoundingClientRect(),lr=ln2.getBoundingClientRect(),top=lr.top-hr.top+lr.height*.3,bot=Math.min(hr.height,innerHeight),w=Math.min((bot-top)/1.1143,innerWidth*.4);
+meBox.style.top=(bot-w*1.1143)+"px";meBox.style.width=w+"px"}
+function blurMe(){if(!stackMq.matches){meImg.style.filter="";return}var p=Math.max(0,Math.min(1,scrollY/(innerHeight*.5)));meImg.style.filter=p?"blur("+(p*10).toFixed(1)+"px) brightness("+(1-p*.25).toFixed(2)+")":""}
+var meImg=meBox.querySelector("img");addEventListener("scroll",blurMe,{passive:true});
+fitMe();addEventListener("resize",fitMe);addEventListener("load",fitMe);if(d.fonts)d.fonts.ready.then(fitMe);
 if(!fine||reduce)return;
 // cursor
 d.body.classList.add("cur-on");
@@ -407,12 +442,6 @@ addEventListener("mousemove",function(e){mx=e.clientX;my=e.clientY;cur.style.lef
 d.querySelectorAll("[data-cur]").forEach(function(el){el.addEventListener("mouseenter",function(){ring.classList.add("big");ring.textContent=el.dataset.cur});el.addEventListener("mouseleave",function(){ring.classList.remove("big");ring.textContent=""})});
 // magnetic buttons
 d.querySelectorAll(".mag").forEach(function(b){b.addEventListener("mousemove",function(e){var r=b.getBoundingClientRect();b.style.transform="translate("+(e.clientX-r.left-r.width/2)*.25+"px,"+(e.clientY-r.top-r.height/2)*.35+"px)"});b.addEventListener("mouseleave",function(){b.style.transform=""})});
-// hero photo: start right under the outline line so the big text overlaps it, end at the bottom of the screen (no gap on big monitors)
-var meBox=d.getElementById("me"),hero=d.querySelector(".hero"),ln2=d.querySelector(".giant .ln.two");
-function fitMe(){if(innerWidth<=640){meBox.style.top="";meBox.style.width="";return}
-var hr=hero.getBoundingClientRect(),lr=ln2.getBoundingClientRect(),top=lr.top-hr.top+lr.height*.3,bot=Math.min(hr.height,innerHeight),w=Math.min((bot-top)/1.1143,innerWidth*.4);
-meBox.style.top=(bot-w*1.1143)+"px";meBox.style.width=w+"px"}
-fitMe();addEventListener("resize",fitMe);addEventListener("load",fitMe);if(d.fonts)d.fonts.ready.then(fitMe);
 // hero mouse parallax
 var me=d.getElementById("me").querySelector("img");
 d.querySelector(".hero").addEventListener("mousemove",function(e){var x=e.clientX/innerWidth-.5,y=e.clientY/innerHeight-.5;me.style.transform="translate("+x*-18+"px,"+y*-8+"px)"});

@@ -228,6 +228,7 @@ footer{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;paddin
 @media(max-width:640px){
   .giant{position:relative;top:auto;margin-top:34px}
   .me{position:relative;top:auto;transform:none!important;width:74vw;margin:10px auto 0;left:4vw}
+  .me{margin-top:-34px}
   .hero-bot{margin-top:-70px}
   .scroll{display:none}
   .hero-bot{flex-direction:column;align-items:stretch}
@@ -406,6 +407,12 @@ addEventListener("mousemove",function(e){mx=e.clientX;my=e.clientY;cur.style.lef
 d.querySelectorAll("[data-cur]").forEach(function(el){el.addEventListener("mouseenter",function(){ring.classList.add("big");ring.textContent=el.dataset.cur});el.addEventListener("mouseleave",function(){ring.classList.remove("big");ring.textContent=""})});
 // magnetic buttons
 d.querySelectorAll(".mag").forEach(function(b){b.addEventListener("mousemove",function(e){var r=b.getBoundingClientRect();b.style.transform="translate("+(e.clientX-r.left-r.width/2)*.25+"px,"+(e.clientY-r.top-r.height/2)*.35+"px)"});b.addEventListener("mouseleave",function(){b.style.transform=""})});
+// hero photo: start right under the outline line so the big text overlaps it, end at the bottom of the screen (no gap on big monitors)
+var meBox=d.getElementById("me"),hero=d.querySelector(".hero"),ln2=d.querySelector(".giant .ln.two");
+function fitMe(){if(innerWidth<=640){meBox.style.top="";meBox.style.width="";return}
+var hr=hero.getBoundingClientRect(),lr=ln2.getBoundingClientRect(),top=lr.top-hr.top+lr.height*.3,bot=Math.min(hr.height,innerHeight),w=Math.min((bot-top)/1.1143,innerWidth*.4);
+meBox.style.top=(bot-w*1.1143)+"px";meBox.style.width=w+"px"}
+fitMe();addEventListener("resize",fitMe);addEventListener("load",fitMe);if(d.fonts)d.fonts.ready.then(fitMe);
 // hero mouse parallax
 var me=d.getElementById("me").querySelector("img");
 d.querySelector(".hero").addEventListener("mousemove",function(e){var x=e.clientX/innerWidth-.5,y=e.clientY/innerHeight-.5;me.style.transform="translate("+x*-18+"px,"+y*-8+"px)"});

@@ -27,10 +27,8 @@
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Person","name":"Md Shadath Hossain","jobTitle":"Media Buyer, Shopify Developer and Tracking Specialist","image":"https://showrav713-code.github.io/profile/photo.jpg","worksFor":{"@type":"Organization","name":"ADA"},"alumniOf":{"@type":"CollegeOrUniversity","name":"North South University"},"hasCredential":{"@type":"EducationalOccupationalCredential","name":"BBA in Marketing","dateCreated":"2025-12"},"url":"https://showrav713-code.github.io/profile/","knowsAbout":["Ad Account Audits","Shopify Development","Conversion Tracking","Server-side Tracking","Vibe Coding","Media Buying","Meta Ads","Google Ads","TikTok Ads","Shopify","Google Tag Manager"],"email":"mailto:showrav713@gmail.com","sameAs":["https://www.linkedin.com/in/md-shadath-hossain"]}
 </script>
-<script>try{if(localStorage.theme==="dark")document.documentElement.classList.add("dark")}catch(e){}</script>
 <style>
 :root{--bg:#ecebe6;--bg2:#e2e1db;--ink:#0f0f0f;--muted:#6d6c67;--line:rgba(15,15,15,.14);--card:#0f0f0f;--cardtx:#f3f2ee;--acc:#ff4b1f;--tile:#fff}
-html.dark{--bg:#0d0d0d;--bg2:#161616;--ink:#efeee9;--muted:#8f8e88;--line:rgba(239,238,233,.14);--card:#1b1b1b;--cardtx:#efeee9;--tile:#fff}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth;overflow-x:clip}
 body{font-family:Inter,system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:clip;transition:background .5s,color .5s}
@@ -63,9 +61,6 @@ nav ul a:hover,nav ul a.on{background:var(--ink);color:var(--bg)}
 .clock{font-size:.72rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);white-space:nowrap;font-variant-numeric:tabular-nums}
 .clock i{display:inline-block;width:7px;height:7px;border-radius:50%;background:#22c55e;margin-right:6px;box-shadow:0 0 0 0 #22c55e;animation:ping 2s infinite}
 @keyframes ping{70%{box-shadow:0 0 0 8px transparent}}
-.tog{width:52px;height:28px;border-radius:99px;border:1px solid var(--line);background:var(--bg2);position:relative;cursor:pointer}
-.tog::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:var(--ink);transition:transform .4s cubic-bezier(.7,0,.2,1)}
-html.dark .tog::after{transform:translateX(24px)}
 .btn{display:inline-flex;align-items:center;gap:10px;padding:13px 22px;border-radius:99px;font-weight:600;font-size:.9rem;border:1px solid var(--ink);transition:background .3s,color .3s;will-change:transform}
 .btn.fill{background:var(--ink);color:var(--bg)}
 .btn.fill:hover{background:var(--acc);border-color:var(--acc);color:#fff}
@@ -175,7 +170,7 @@ section{padding:clamp(80px,11vw,150px) 0;position:relative}
 .fm-box input:not([type=checkbox]),.fm-box select,.fm-box textarea{display:block;width:100%;margin-top:6px;padding:11px 14px;border-radius:12px;border:1px solid var(--line);background:var(--bg2);color:var(--ink);font:inherit;font-size:.92rem;font-weight:400}
 .fm-box input:focus,.fm-box select:focus,.fm-box textarea:focus{outline:2px solid var(--acc);outline-offset:1px}
 .fm-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.fm-box fieldset{border:0;font-size:.78rem;font-weight:600;margin-bottom:12px}
+.fm-box fieldset{border:0;font-size:.78rem;font-weight:600;margin-bottom:14px}
 .fm-box fieldset>span{display:flex;gap:8px;margin-top:6px;flex-wrap:wrap}
 .ck{display:inline-flex;align-items:center;gap:6px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--bg2);font-weight:500;cursor:pointer}
 .ck input{accent-color:var(--acc)}
@@ -197,9 +192,8 @@ body.fm-open{overflow:hidden}
 .cell::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% 50%,rgba(255,75,31,.28),transparent 65%);opacity:0;transition:opacity .5s}
 .cell img{max-width:62%;max-height:62%;object-fit:contain;position:relative;transition:transform .6s cubic-bezier(.2,.8,.1,1),filter .6s;filter:drop-shadow(0 6px 18px rgba(0,0,0,.5))}
 .cell .wm{font-family:Anton,sans-serif;font-size:2rem;letter-spacing:.2em;color:var(--ink);position:relative}
-.cell .dk-only{display:none}html.dark .cell .dk-only{display:block}html.dark .cell .lt-only{display:none}
-html:not(.dark) .cell img{filter:drop-shadow(0 6px 14px rgba(0,0,0,.12))}
-html:not(.dark) .cell.pop{background:rgba(0,0,0,.03)}
+.cell img{filter:drop-shadow(0 6px 14px rgba(0,0,0,.12))}
+.cell.pop{background:rgba(0,0,0,.03)}
 .cell:hover::before,.cell.pop::before{opacity:1}
 .cell:hover img,.cell.pop img{transform:scale(1.14) rotate(-3deg)}
 .cell.pop{background:rgba(255,255,255,.03)}
@@ -319,7 +313,6 @@ footer{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;paddin
   </ul>
   <div class="nr">
     <span class="clock" title="My local time (GMT+6)"><i></i>Available · <span id="time"></span></span>
-    <button class="tog" id="tog" aria-label="Switch light / dark mode"></button>
     <a class="btn fill mag" href="#contact" data-form="talk">Let's talk <span class="ar">→</span></a>
   </div>
 </nav>
@@ -404,7 +397,7 @@ footer{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;paddin
   <div class="lgrid rv">
     <div class="lrow" style="--sp:46s"><div class="cell"><img src="logos/dettol.png" alt="Dettol logo" loading="lazy"></div><div class="cell"><img src="logos/harpic.png" alt="Harpic logo" loading="lazy"></div><div class="cell"><img src="logos/veet.png" alt="Veet logo" loading="lazy"></div><div class="cell"><img src="logos/lizol.png" alt="Lizol logo" loading="lazy"></div><div class="cell"><img src="logos/mortein.png" alt="Mortein logo" loading="lazy"></div></div>
     <div class="lrow rev" style="--sp:38s"><div class="cell"><img src="logos/colin.png" alt="Colin logo" loading="lazy"></div><div class="cell"><img src="logos/vanish.png" alt="Vanish logo" loading="lazy"></div><div class="cell"><img src="logos/trix.png" alt="Trix logo" loading="lazy"></div><div class="cell"><img src="logos/robi.png" alt="Robi logo" loading="lazy"></div><div class="cell"><img src="logos/asianpaints.png" alt="Asian Paints logo" loading="lazy"></div></div>
-    <div class="lrow" style="--sp:52s"><div class="cell"><img class="lt-only" src="logos/oudera-light.png" alt="Oudéra Perfumes logo" loading="lazy"><img class="dk-only" src="logos/oudera.png" alt="" loading="lazy"></div><div class="cell"><b class="wm">SHAIN</b></div><div class="cell"><img class="lt-only" src="logos/smartnest-light.png" alt="Smart Nest logo" loading="lazy"><img class="dk-only" src="logos/smartnest.png" alt="" loading="lazy"></div><div class="cell"><img src="logos/alharamain.png" alt="Al Haramain Attar Centre logo" loading="lazy"></div><div class="cell"><img src="logos/pokamaro.png" alt="Poka Maro logo" loading="lazy"></div><div class="cell"><img src="logos/carup.png" alt="Carup logo" loading="lazy"></div></div>
+    <div class="lrow" style="--sp:52s"><div class="cell"><img src="logos/oudera-light.png" alt="Oudéra Perfumes logo" loading="lazy"></div><div class="cell"><b class="wm">SHAIN</b></div><div class="cell"><img src="logos/smartnest-light.png" alt="Smart Nest logo" loading="lazy"></div><div class="cell"><img src="logos/alharamain.png" alt="Al Haramain Attar Centre logo" loading="lazy"></div><div class="cell"><img src="logos/pokamaro.png" alt="Poka Maro logo" loading="lazy"></div><div class="cell"><img src="logos/carup.png" alt="Carup logo" loading="lazy"></div></div>
   </div>
 </section>
 
@@ -472,7 +465,7 @@ footer{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;paddin
     <form id="fm-form" action="https://formsubmit.co/showrav713@gmail.com" method="POST">
       <span class="tag" id="fm-tag">Ad Account Audit</span>
       <h3 class="d" id="fm-t">Book an audit</h3>
-      <p class="fm-sub" id="fm-sub">Tell me a bit about your store. I'll reply within 24 hours with next steps.</p>
+      <p class="fm-sub" id="fm-sub">Tell me a bit about your store and project. I'll reply within 24 hours with next steps.</p>
       <input type="hidden" name="_subject" id="fm-subj" value="New audit request from your website">
       <input type="hidden" name="_template" value="table">
       <input type="hidden" name="_captcha" value="false">
@@ -482,12 +475,26 @@ footer{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;paddin
         <label>Your name<input name="Name" required autocomplete="name"></label>
         <label>Email<input type="email" name="email" required autocomplete="email"></label>
       </div>
-      <label>Store or website link<input type="url" name="Website" placeholder="https://" required></label>
-      <div class="fm-row fm-audit">
-        <label>Monthly ad spend<select name="Monthly ad spend"><option value="">Choose one</option><option>Under $5k</option><option>$5k to $20k</option><option>$20k to $50k</option><option>$50k+</option></select></label>
-        <fieldset><legend>Ad platforms</legend><span><label class="ck"><input type="checkbox" name="Platforms[]" value="Meta">Meta</label><label class="ck"><input type="checkbox" name="Platforms[]" value="Google">Google</label><label class="ck"><input type="checkbox" name="Platforms[]" value="TikTok">TikTok</label></span></fieldset>
+      <div class="fm-row">
+        <label>Brand or company<input name="Brand" autocomplete="organization"></label>
+        <label>Store or website link<input type="url" name="Website" placeholder="https://"></label>
       </div>
-      <label><span id="fm-msg-l">What's not working right now?</span><textarea name="Message" rows="4"></textarea></label>
+      <fieldset><legend>What do you need help with?</legend><span>
+        <label class="ck"><input type="checkbox" name="Services[]" value="Ad account audit" id="fm-svc-audit">Ad account audit</label>
+        <label class="ck"><input type="checkbox" name="Services[]" value="Media buying">Media buying</label>
+        <label class="ck"><input type="checkbox" name="Services[]" value="Tracking setup">Tracking setup</label>
+        <label class="ck"><input type="checkbox" name="Services[]" value="Shopify store">Shopify store</label>
+        <label class="ck"><input type="checkbox" name="Services[]" value="Website / landing page">Website / landing page</label>
+        <label class="ck"><input type="checkbox" name="Services[]" value="Something else">Something else</label>
+      </span></fieldset>
+      <fieldset><legend>Ad platforms you use</legend><span><label class="ck"><input type="checkbox" name="Platforms[]" value="Meta">Meta</label><label class="ck"><input type="checkbox" name="Platforms[]" value="Google">Google</label><label class="ck"><input type="checkbox" name="Platforms[]" value="TikTok">TikTok</label><label class="ck"><input type="checkbox" name="Platforms[]" value="None yet">None yet</label></span></fieldset>
+      <div class="fm-row">
+        <label>Monthly ad spend<select name="Monthly ad spend"><option value="">Choose one</option><option>Not running ads yet</option><option>Under $5k</option><option>$5k to $20k</option><option>$20k to $50k</option><option>$50k+</option></select></label>
+        <label>When do you want to start?<select name="Start"><option value="">Choose one</option><option>As soon as possible</option><option>Within a month</option><option>In 1 to 3 months</option><option>Just exploring</option></select></label>
+      </div>
+      <label>Tell me about your project<textarea name="Project" rows="4" placeholder="What you sell, who you sell to, and what's not working right now."></textarea></label>
+      <label>Anything else I should know?<textarea name="Other details" rows="2"></textarea></label>
+      <label>How did you find me?<select name="Found via"><option value="">Choose one</option><option>LinkedIn</option><option>Google search</option><option>Referral</option><option>Other</option></select></label>
       <button class="btn fill" type="submit" id="fm-go">Send request <span class="ar">→</span></button>
       <p class="fm-err" id="fm-err" hidden>Couldn't send. Please email me at <a href="mailto:showrav713@gmail.com">showrav713@gmail.com</a>.</p>
     </form>
@@ -501,18 +508,17 @@ footer{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;paddin
 (function(){
 var d=document,h=d.documentElement,reduce=matchMedia("(prefers-reduced-motion: reduce)").matches,fine=matchMedia("(pointer:fine)").matches;
 // theme
-try{if(localStorage.theme==="dark")h.classList.add("dark")}catch(e){}
-d.getElementById("tog").onclick=function(){h.classList.toggle("dark");try{localStorage.theme=h.classList.contains("dark")?"dark":"light"}catch(e){}};
+try{localStorage.removeItem("theme")}catch(e){}
 // load-in
 addEventListener("load",function(){d.body.classList.add("loaded")});setTimeout(function(){d.body.classList.add("loaded")},1500);
 // clock
 var tEl=d.getElementById("time");function tick(){var n=new Date();try{tEl.textContent=n.toLocaleTimeString("en-US",{timeZone:"Asia/Dhaka",hour:"2-digit",minute:"2-digit"})+" GMT+6"}catch(e){tEl.textContent=""}setTimeout(tick,60500-n.getSeconds()*1000-n.getMilliseconds())}tick();
 // contact / audit form modal
 var fm=d.getElementById("fm"),ff=d.getElementById("fm-form"),lastFocus;
-function openForm(kind){var au=kind=="audit";d.getElementById("fm-tag").textContent=au?"Ad Account Audit":"Get in touch";ff.querySelector("input[name=Website]").required=au;d.getElementById("fm-t").textContent=au?"Book an audit":"Let's talk";
-d.getElementById("fm-sub").textContent=au?"Tell me a bit about your store. I'll reply within 24 hours with next steps.":"Tell me what you need help with. I'll reply within 24 hours.";
-d.getElementById("fm-msg-l").textContent=au?"What's not working right now?":"How can I help?";d.getElementById("fm-type").value=au?"Ad Account Audit":"General enquiry";
-d.getElementById("fm-subj").value=au?"New audit request from your website":"New message from your website";fm.querySelector(".fm-audit").style.display=au?"":"none";
+function openForm(kind){var au=kind=="audit";d.getElementById("fm-tag").textContent=au?"Ad Account Audit":"Get in touch";d.getElementById("fm-t").textContent=au?"Book an audit":"Let's talk";
+d.getElementById("fm-sub").textContent=au?"Tell me a bit about your store and project. I'll reply within 24 hours with next steps.":"Tell me about your project. I'll reply within 24 hours.";
+d.getElementById("fm-svc-audit").checked=au;d.getElementById("fm-type").value=au?"Ad Account Audit":"General enquiry";
+d.getElementById("fm-subj").value=au?"New audit request from your website":"New message from your website";
 ff.hidden=false;d.getElementById("fm-ok").hidden=true;d.getElementById("fm-err").hidden=true;lastFocus=d.activeElement;fm.hidden=false;d.body.classList.add("fm-open");setTimeout(function(){ff.querySelector("input[name=Name]").focus()},50)}
 function closeForm(){fm.hidden=true;d.body.classList.remove("fm-open");if(lastFocus)lastFocus.focus()}
 d.querySelectorAll("[data-form]").forEach(function(a){a.addEventListener("click",function(e){e.preventDefault();openForm(a.dataset.form)})});

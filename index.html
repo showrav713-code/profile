@@ -68,6 +68,12 @@ nav ul a:hover,nav ul a.on{background:var(--ink);color:var(--bg)}
 .btn .ar{display:inline-block;transition:transform .3s}.btn:hover .ar{transform:translateX(4px) rotate(-45deg)}
 nav .btn{padding:9px 16px;font-size:.8rem}
 
+/* mobile menu + phone hero line */
+.mnu{display:none;width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--bg2);cursor:pointer;flex-direction:column;align-items:center;justify-content:center;gap:5px}
+.mnu i{display:block;width:16px;height:2px;background:var(--ink);transition:transform .3s}
+nav.open .mnu i:first-child{transform:translateY(3.5px) rotate(45deg)}nav.open .mnu i:last-child{transform:translateY(-3.5px) rotate(-45deg)}
+.hero-line{display:none}
+
 /* hero */
 .hero{position:relative;min-height:100svh;padding-top:84px;display:flex;flex-direction:column;overflow:hidden}
 .hero-top{display:flex;justify-content:flex-end;gap:20px;padding-top:18px}
@@ -262,6 +268,10 @@ footer{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;paddin
 
 @media(max-width:1000px){
   nav ul{display:none}.clock{display:none}
+  .mnu{display:flex}
+  nav.open{background:var(--bg);border-bottom:1px solid var(--line)}
+  nav.open ul{display:flex;flex-direction:column;position:absolute;top:100%;left:0;right:0;border-radius:0;border:0;border-bottom:1px solid var(--line);background:var(--bg);padding:8px clamp(18px,4vw,48px) 18px;gap:2px}
+  nav.open ul a{padding:12px 14px;font-size:1rem}
   .svcs{grid-template-columns:1fr 1fr}
   .audit{grid-template-columns:1fr}
   .arch{grid-template-columns:1fr 1fr}.a1,.a2,.a3,.a4,.a5{grid-column:auto;margin-top:0}
@@ -296,6 +306,10 @@ footer{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;paddin
   .hero{overflow:clip}
   .me{position:sticky!important}
   .me img{transition:filter .15s linear}
+  .hero-top{padding-top:6px}
+  .hero-line{display:block;margin-top:18px;font-size:clamp(1.15rem,4.6vw,2.1rem);line-height:1.22;font-weight:700;letter-spacing:-.02em}
+  .giant{margin-top:22px}
+  .hi h1{display:none}
   .facts{background:color-mix(in srgb,var(--bg) 70%,transparent);backdrop-filter:blur(10px);border:1px solid var(--line);border-radius:22px;padding:18px 22px}
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}.giant .ln span{transform:none}.me{opacity:1}}
@@ -316,6 +330,7 @@ footer{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;paddin
   <div class="nr">
     <span class="clock" title="My local time (GMT+6)"><i></i>Available · <span id="time"></span></span>
     <a class="btn fill mag" href="#contact" data-form="talk">Let's talk <span class="ar">→</span></a>
+    <button class="mnu" id="mnu" type="button" aria-label="Open menu" aria-expanded="false"><i></i><i></i></button>
   </div>
 </nav>
 
@@ -323,6 +338,7 @@ footer{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;paddin
   <div class="hero-top">
     <span class="tag">Media Buying · Shopify · Tracking · Code</span>
   </div>
+  <p class="hero-line" aria-hidden="true">I fix the ad accounts and tracking of e&#8209;commerce brands that are spending money but can't see what's working.</p>
   <h2 class="giant d" aria-hidden="true" id="giant"><span class="ln"><span>Scale · Track</span></span><span class="ln two"><span>&amp; Build</span></span></h2>
   <div class="me" id="me"><img src="me-cutout.png" alt="Md Shadath Hossain, media buyer, tracking expert and Shopify developer" width="700" height="780"></div>
   <div class="hero-bot">
@@ -515,6 +531,9 @@ try{localStorage.removeItem("theme")}catch(e){}
 addEventListener("load",function(){d.body.classList.add("loaded")});setTimeout(function(){d.body.classList.add("loaded")},1500);
 // clock
 var tEl=d.getElementById("time");function tick(){var n=new Date();try{tEl.textContent=n.toLocaleTimeString("en-US",{timeZone:"Asia/Dhaka",hour:"2-digit",minute:"2-digit"})+" GMT+6"}catch(e){tEl.textContent=""}setTimeout(tick,60500-n.getSeconds()*1000-n.getMilliseconds())}tick();
+// mobile menu
+var nv=d.getElementById("nav"),mb=d.getElementById("mnu");mb.onclick=function(){var o=nv.classList.toggle("open");mb.setAttribute("aria-expanded",o)};
+nv.querySelectorAll("ul a").forEach(function(a){a.addEventListener("click",function(){nv.classList.remove("open");mb.setAttribute("aria-expanded",false)})});
 // contact / audit form modal
 var fm=d.getElementById("fm"),ff=d.getElementById("fm-form"),lastFocus;
 function openForm(kind){var au=kind=="audit";d.getElementById("fm-tag").textContent=au?"Ad Account Audit":"Get in touch";d.getElementById("fm-t").textContent=au?"Book an audit":"Let's talk";
@@ -553,9 +572,7 @@ function fitMe(e){if(stackMq.matches){
 if(e&&e.type=="resize"&&innerWidth==lastW)return;lastW=innerWidth;meBox.style.top="";giant.style.marginTop="";heroBot.style.marginTop="";
 var t=meBox.getBoundingClientRect().top+scrollY,w=Math.max(Math.min((innerHeight-t)/1.1143,innerWidth*.96),innerWidth*.5);
 meBox.style.setProperty("width",w+"px","important");meBox.style.left=w>innerWidth*.85?"0px":"";
-// screen taller than text+photo: centre them in the first screen and keep the card below the fold
-var spare=innerHeight-(meBox.getBoundingClientRect().top+scrollY+w*1.1143);
-if(spare>0){giant.style.marginTop=(parseFloat(getComputedStyle(giant).marginTop)+spare*.4)+"px";heroBot.style.marginTop=(spare*.6)+"px"}
+
 meBox.style.top=(meBox.getBoundingClientRect().top+scrollY)+"px";blurMe();return}
 meBox.style.removeProperty("width");meBox.style.left="";giant.style.marginTop="";heroBot.style.marginTop="";lastW=0;
 var hr=hero.getBoundingClientRect(),lr=ln2.getBoundingClientRect(),top=lr.top-hr.top+lr.height*.3,bot=Math.min(hr.height,innerHeight),w=Math.min((bot-top)/1.1143,innerWidth*.4);

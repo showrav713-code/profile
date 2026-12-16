@@ -88,7 +88,11 @@ nav.open .mnu i:first-child{transform:translateY(3.5px) rotate(45deg)}nav.open .
 .hero-bot{position:relative;z-index:3;margin-top:auto;padding-top:18px;display:flex;justify-content:space-between;align-items:flex-end;gap:24px;padding-bottom:36px}
 .hi{max-width:410px;background:color-mix(in srgb,var(--bg) 70%,transparent);backdrop-filter:blur(10px);border:1px solid var(--line);border-radius:22px;padding:22px}
 .hi .hey{display:block;font-size:.95rem;font-weight:600;color:var(--muted)}
-.hi h1{margin-top:12px;font-size:1.28rem;line-height:1.22;font-weight:700;letter-spacing:-.02em}
+.swap{display:grid;margin-top:12px}
+.sw{grid-area:1/1;opacity:0;transform:translateY(14px);transition:opacity .5s,transform .6s cubic-bezier(.2,.8,.1,1);pointer-events:none}
+.sw.on{opacity:1;transform:none;pointer-events:auto}
+.sw.out{opacity:0;transform:translateY(-14px)}
+.hi h1,.hi .sw .h{font-size:1.28rem;line-height:1.22;font-weight:700;letter-spacing:-.02em}
 .role{display:inline-block;margin-top:8px;position:relative;height:42px;overflow:hidden;border-radius:10px}
 .role span{position:absolute;left:0;top:0;white-space:nowrap;background:var(--ink);color:var(--bg);padding:8px 16px;border-radius:10px;font-weight:700;font-size:1.15rem;transition:transform .7s cubic-bezier(.7,0,.2,1);transform:translateY(105%)}
 .role span.on{transform:none}
@@ -340,8 +344,13 @@ footer{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;paddin
     <div class="hi rv">
       <span class="hey">Hi, I'm Shadath, a</span>
       <div class="role" id="role"><span class="on">Media Buyer</span><span>Shopify Developer</span><span>Tracking Expert</span><span>Vibe Coder</span></div>
-      <h1>I fix the ad accounts and tracking of e&#8209;commerce brands that are spending money but can't see what's working.</h1>
-      <p>Over $2.4M in ad spend managed for brands like Reckitt, Robi Axiata and Asian Paints.</p>
+      <!-- ✏️ Label er sathe bodlano lekha: 1 = Media Buyer, 2 = Shopify Developer, 3 = Tracking Expert, 4 = Vibe Coder -->
+      <div class="swap" id="swap">
+        <div class="sw on"><h1>I fix the ad accounts and tracking of e&#8209;commerce brands that are spending money but can't see what's working.</h1><p>Over $2.4M in ad spend managed for brands like Reckitt, Robi Axiata and Asian Paints.</p></div>
+        <div class="sw" aria-hidden="true"><div class="h">I build fast Shopify stores that are ready to sell and ready for ads from day one.</div><p>Built for Smart Nest and Oudéra Perfumes: store design, payments, delivery and speed.</p></div>
+        <div class="sw" aria-hidden="true"><div class="h">I set up tracking you can trust, so every sale is counted and your ads learn from real data.</div><p>Meta Pixel + CAPI, GTM, GA4 and server-side tracking for Smart Nest, Oudéra and Carup.</p></div>
+        <div class="sw" aria-hidden="true"><div class="h">I build websites and tools with AI, from idea to live link fast.</div><p>This portfolio is my first vibe-coded project. More are on the way.</p></div>
+      </div>
       <div class="btns"><a class="btn fill mag" href="#audit" data-form="audit">Book an audit <span class="ar">→</span></a><a class="btn line mag" href="#work">See my work</a></div>
     </div>
     <div class="facts rv">
@@ -545,7 +554,8 @@ fetch("https://formsubmit.co/ajax/showrav713@gmail.com",{method:"POST",headers:{
 // rotating role
 var rs=d.querySelectorAll("#role span"),ri=0,role=d.getElementById("role");
 role.style.width=Math.max.apply(null,[].map.call(rs,function(s){return s.offsetWidth}))+"px";
-if(!reduce)setInterval(function(){var a=rs[ri];a.classList.remove("on");a.classList.add("out");ri=(ri+1)%rs.length;var b=rs[ri];b.classList.remove("out");void b.offsetWidth;b.classList.add("on");setTimeout(function(){a.classList.remove("out")},750)},2200);
+var sws=d.querySelectorAll("#swap .sw");
+if(!reduce)setInterval(function(){var a=rs[ri],sa=sws[ri];a.classList.remove("on");a.classList.add("out");sa.classList.remove("on");sa.classList.add("out");ri=(ri+1)%rs.length;var b=rs[ri],sb=sws[ri];b.classList.remove("out");sb.classList.remove("out");void b.offsetWidth;b.classList.add("on");sb.classList.add("on");setTimeout(function(){a.classList.remove("out");sa.classList.remove("out")},750)},4500);
 // logo grid: fill tracks + random highlight
 d.querySelectorAll(".lrow").forEach(function(r){var c=r.innerHTML;r.innerHTML=c+c+c+c;[].slice.call(r.children,r.children.length/4).forEach(function(x){x.setAttribute("aria-hidden","true")})});
 if(!reduce){var cells=d.querySelectorAll(".cell");setInterval(function(){var c=cells[Math.floor(Math.random()*cells.length)];c.classList.add("pop");setTimeout(function(){c.classList.remove("pop")},1400)},650)}

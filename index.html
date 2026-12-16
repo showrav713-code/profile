@@ -25,7 +25,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"Person","name":"Md Shadath Hossain","jobTitle":"Media Buyer, Shopify Developer and Tracking Specialist","image":"https://showrav713-code.github.io/profile/photo.jpg","worksFor":{"@type":"Organization","name":"ADA"},"alumniOf":{"@type":"CollegeOrUniversity","name":"North South University"},"hasCredential":{"@type":"EducationalOccupationalCredential","name":"BBA in Marketing","dateCreated":"2025-12"},"url":"https://showrav713-code.github.io/profile/","knowsAbout":["Ad Account Audits","Shopify Development","Conversion Tracking","Server-side Tracking","Vibe Coding","Media Buying","Meta Ads","Google Ads","TikTok Ads","Shopify","Google Tag Manager"],"email":"mailto:showrav713@gmail.com","sameAs":["https://www.linkedin.com/in/md-shadath-hossain","https://www.facebook.com/ShowraFv","https://www.instagram.com/md_showrav/"]}
+{"@context":"https://schema.org","@type":"Person","name":"Md Shadath Hossain","jobTitle":"Media Buyer, Shopify Developer and Tracking Specialist","image":"https://showrav713-code.github.io/profile/photo.jpg","worksFor":{"@type":"Organization","name":"ADA"},"alumniOf":{"@type":"CollegeOrUniversity","name":"North South University"},"hasCredential":{"@type":"EducationalOccupationalCredential","name":"BBA in Marketing","dateCreated":"2025-12"},"url":"https://showrav713-code.github.io/profile/","knowsAbout":["Ad Account Audits","Shopify Development","Conversion Tracking","Server-side Tracking","Vibe Coding","Media Buying","Meta Ads","Google Ads","TikTok Ads","Shopify","Google Tag Manager"],"email":"mailto:showrav713@gmail.com","sameAs":["https://www.linkedin.com/in/md-shadath-hossain"]}
 </script>
 <script>try{if(localStorage.theme==="dark")document.documentElement.classList.add("dark")}catch(e){}</script>
 <style>
@@ -162,6 +162,30 @@ section{padding:clamp(80px,11vw,150px) 0;position:relative}
 .au-list b{font-size:1.02rem}
 .au-list li span{font-size:.86rem;opacity:.7}
 
+/* form modal */
+.fm{position:fixed;inset:0;z-index:250;display:flex;align-items:center;justify-content:center;padding:16px}
+.fm[hidden]{display:none}
+.fm-bg{position:absolute;inset:0;background:rgba(10,10,10,.55);backdrop-filter:blur(6px);animation:fmIn .3s}
+.fm-box{position:relative;width:min(560px,100%);max-height:calc(100svh - 32px);overflow:auto;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:26px;padding:30px;box-shadow:0 40px 80px -20px rgba(0,0,0,.5);animation:fmUp .45s cubic-bezier(.2,.8,.1,1)}
+@keyframes fmIn{from{opacity:0}}@keyframes fmUp{from{opacity:0;transform:translateY(30px) scale(.98)}}
+.fm-x{position:absolute;top:14px;right:16px;width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:var(--bg2);color:var(--ink);font-size:1.3rem;line-height:1;cursor:pointer}
+.fm-box h3{font-size:clamp(2.4rem,6vw,3.4rem);margin-top:8px}
+.fm-sub{color:var(--muted);font-size:.9rem;margin:8px 0 18px}
+.fm-box form>label,.fm-row>label{display:block;font-size:.78rem;font-weight:600;margin-bottom:12px}
+.fm-box input:not([type=checkbox]),.fm-box select,.fm-box textarea{display:block;width:100%;margin-top:6px;padding:11px 14px;border-radius:12px;border:1px solid var(--line);background:var(--bg2);color:var(--ink);font:inherit;font-size:.92rem;font-weight:400}
+.fm-box input:focus,.fm-box select:focus,.fm-box textarea:focus{outline:2px solid var(--acc);outline-offset:1px}
+.fm-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.fm-box fieldset{border:0;font-size:.78rem;font-weight:600;margin-bottom:12px}
+.fm-box fieldset>span{display:flex;gap:8px;margin-top:6px;flex-wrap:wrap}
+.ck{display:inline-flex;align-items:center;gap:6px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--bg2);font-weight:500;cursor:pointer}
+.ck input{accent-color:var(--acc)}
+.fm-box .btn[type=submit]{margin-top:6px;cursor:pointer;width:100%;justify-content:center}
+.fm-box .btn[disabled]{opacity:.6}
+.fm-err{margin-top:10px;font-size:.85rem;color:var(--acc)}.fm-err a{text-decoration:underline}
+.fm-ok{text-align:center;padding:30px 0}.fm-ok p{color:var(--muted);margin:10px 0 20px}.fm-ok .btn{cursor:pointer}
+body.fm-open{overflow:hidden}
+@media(max-width:640px){.fm-row{grid-template-columns:1fr;gap:0}.fm-box{padding:24px 20px}}
+
 /* brands */
 #brands{background:var(--bg);color:var(--ink);padding-bottom:0}
 #brands .head p,#brands .count small{color:var(--muted)}
@@ -296,7 +320,7 @@ footer{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;paddin
   <div class="nr">
     <span class="clock" title="My local time (GMT+6)"><i></i>Available · <span id="time"></span></span>
     <button class="tog" id="tog" aria-label="Switch light / dark mode"></button>
-    <a class="btn fill mag" href="#contact">Let's talk <span class="ar">→</span></a>
+    <a class="btn fill mag" href="#contact" data-form="talk">Let's talk <span class="ar">→</span></a>
   </div>
 </nav>
 
@@ -312,7 +336,7 @@ footer{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;paddin
       <div class="role" id="role"><span class="on">Media Buyer</span><span>Shopify Developer</span><span>Tracking Expert</span><span>Vibe Coder</span></div>
       <h1>I fix the ad accounts and tracking of e&#8209;commerce brands that are spending money but can't see what's working.</h1>
       <p>Over $2.4M in ad spend managed for brands like Reckitt, Robi Axiata and Asian Paints.</p>
-      <div class="btns"><a class="btn fill mag" href="#audit">Book an audit <span class="ar">→</span></a><a class="btn line mag" href="#work">See my work</a></div>
+      <div class="btns"><a class="btn fill mag" href="#audit" data-form="audit">Book an audit <span class="ar">→</span></a><a class="btn line mag" href="#work">See my work</a></div>
     </div>
     <div class="facts rv">
       <div class="big-fact">$2.4M+<small>Ad spend managed</small></div>
@@ -353,8 +377,8 @@ footer{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;paddin
       <small>One-time · no retainer</small>
       <div class="au-days"><b class="d">5</b><span>day<br>turnaround</span></div>
       <p class="au-for"><b>Who it's for:</b> e&#8209;commerce brands running Meta, Google or TikTok ads that don't trust their numbers.</p>
-      <a class="btn fill mag au-cta" href="mailto:showrav713@gmail.com?subject=Ad%20Account%20Audit">Book an audit <span class="ar">→</span></a>
-      <small class="au-note">Email me your store link and ad platforms. I'll reply within 24 hours.</small>
+      <a class="btn fill mag au-cta" href="mailto:showrav713@gmail.com?subject=Ad%20Account%20Audit" data-form="audit">Book an audit <span class="ar">→</span></a>
+      <small class="au-note">Fill in a short form and I'll reply within 24 hours.</small>
     </div>
     <div class="au-list">
       <span class="tag">What's included</span>
@@ -430,17 +454,46 @@ footer{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;paddin
 
 <section id="contact" class="contact"><div class="wrap">
   <span class="tag rv">Spending on ads but not sure what's working?</span>
-  <a href="mailto:showrav713@gmail.com" class="big d rv" data-cur="SAY HI">Let's talk</a>
+  <a href="mailto:showrav713@gmail.com" class="big d rv" data-cur="SAY HI" data-form="talk">Let's talk</a>
   <p class="rv" style="margin-top:10px;color:var(--muted)">Email: <a href="mailto:showrav713@gmail.com" style="text-decoration:underline">showrav713@gmail.com</a> · I reply within 24 hours</p>
   <div class="btns rv">
     <a class="btn fill mag" href="mailto:showrav713@gmail.com">Email me <span class="ar">→</span></a>
-    <a class="btn line mag" href="mailto:showrav713@gmail.com?subject=Ad%20Account%20Audit">Book an audit</a>
+    <a class="btn line mag" href="mailto:showrav713@gmail.com?subject=Ad%20Account%20Audit" data-form="audit">Book an audit</a>
     <a class="btn line mag" href="https://www.linkedin.com/in/md-shadath-hossain" target="_blank" rel="noopener">LinkedIn</a>
-    <a class="btn line mag" href="https://www.facebook.com/ShowraFv" target="_blank" rel="noopener">Facebook</a>
-    <a class="btn line mag" href="https://www.instagram.com/md_showrav/" target="_blank" rel="noopener">Instagram</a>
   </div>
 </div></section>
 </main>
+
+<!-- ✏️ Form ta FormSubmit (free) diye email e ashe: showrav713@gmail.com. Prothom submit er por FormSubmit ekta "Activate" email pathabe, oita ekbar click korte hobe. -->
+<div class="fm" id="fm" role="dialog" aria-modal="true" aria-labelledby="fm-t" hidden>
+  <div class="fm-bg" data-close></div>
+  <div class="fm-box">
+    <button class="fm-x" type="button" aria-label="Close" data-close>×</button>
+    <form id="fm-form" action="https://formsubmit.co/showrav713@gmail.com" method="POST">
+      <span class="tag" id="fm-tag">Ad Account Audit</span>
+      <h3 class="d" id="fm-t">Book an audit</h3>
+      <p class="fm-sub" id="fm-sub">Tell me a bit about your store. I'll reply within 24 hours with next steps.</p>
+      <input type="hidden" name="_subject" id="fm-subj" value="New audit request from your website">
+      <input type="hidden" name="_template" value="table">
+      <input type="hidden" name="_captcha" value="false">
+      <input type="hidden" name="Request type" id="fm-type" value="Ad Account Audit">
+      <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
+      <div class="fm-row">
+        <label>Your name<input name="Name" required autocomplete="name"></label>
+        <label>Email<input type="email" name="email" required autocomplete="email"></label>
+      </div>
+      <label>Store or website link<input type="url" name="Website" placeholder="https://" required></label>
+      <div class="fm-row fm-audit">
+        <label>Monthly ad spend<select name="Monthly ad spend"><option value="">Choose one</option><option>Under $5k</option><option>$5k to $20k</option><option>$20k to $50k</option><option>$50k+</option></select></label>
+        <fieldset><legend>Ad platforms</legend><span><label class="ck"><input type="checkbox" name="Platforms[]" value="Meta">Meta</label><label class="ck"><input type="checkbox" name="Platforms[]" value="Google">Google</label><label class="ck"><input type="checkbox" name="Platforms[]" value="TikTok">TikTok</label></span></fieldset>
+      </div>
+      <label><span id="fm-msg-l">What's not working right now?</span><textarea name="Message" rows="4"></textarea></label>
+      <button class="btn fill" type="submit" id="fm-go">Send request <span class="ar">→</span></button>
+      <p class="fm-err" id="fm-err" hidden>Couldn't send. Please email me at <a href="mailto:showrav713@gmail.com">showrav713@gmail.com</a>.</p>
+    </form>
+    <div class="fm-ok" id="fm-ok" hidden><h3 class="d">Thanks!</h3><p>Got it. I'll get back to you within 24 hours.</p><button class="btn line" type="button" data-close>Close</button></div>
+  </div>
+</div>
 
 <footer><span>© 2026 Md Shadath Hossain</span><span>Media Buying · Tracking · Shopify · Vibe Coding · Working remotely worldwide</span><a href="#top">Back to top ↑</a></footer>
 
@@ -454,6 +507,19 @@ d.getElementById("tog").onclick=function(){h.classList.toggle("dark");try{localS
 addEventListener("load",function(){d.body.classList.add("loaded")});setTimeout(function(){d.body.classList.add("loaded")},1500);
 // clock
 var tEl=d.getElementById("time");function tick(){var n=new Date();try{tEl.textContent=n.toLocaleTimeString("en-US",{timeZone:"Asia/Dhaka",hour:"2-digit",minute:"2-digit"})+" GMT+6"}catch(e){tEl.textContent=""}setTimeout(tick,60500-n.getSeconds()*1000-n.getMilliseconds())}tick();
+// contact / audit form modal
+var fm=d.getElementById("fm"),ff=d.getElementById("fm-form"),lastFocus;
+function openForm(kind){var au=kind=="audit";d.getElementById("fm-tag").textContent=au?"Ad Account Audit":"Get in touch";ff.querySelector("input[name=Website]").required=au;d.getElementById("fm-t").textContent=au?"Book an audit":"Let's talk";
+d.getElementById("fm-sub").textContent=au?"Tell me a bit about your store. I'll reply within 24 hours with next steps.":"Tell me what you need help with. I'll reply within 24 hours.";
+d.getElementById("fm-msg-l").textContent=au?"What's not working right now?":"How can I help?";d.getElementById("fm-type").value=au?"Ad Account Audit":"General enquiry";
+d.getElementById("fm-subj").value=au?"New audit request from your website":"New message from your website";fm.querySelector(".fm-audit").style.display=au?"":"none";
+ff.hidden=false;d.getElementById("fm-ok").hidden=true;d.getElementById("fm-err").hidden=true;lastFocus=d.activeElement;fm.hidden=false;d.body.classList.add("fm-open");setTimeout(function(){ff.querySelector("input[name=Name]").focus()},50)}
+function closeForm(){fm.hidden=true;d.body.classList.remove("fm-open");if(lastFocus)lastFocus.focus()}
+d.querySelectorAll("[data-form]").forEach(function(a){a.addEventListener("click",function(e){e.preventDefault();openForm(a.dataset.form)})});
+fm.querySelectorAll("[data-close]").forEach(function(b){b.addEventListener("click",closeForm)});
+addEventListener("keydown",function(e){if(e.key=="Escape"&&!fm.hidden)closeForm()});
+ff.addEventListener("submit",function(e){e.preventDefault();var go=d.getElementById("fm-go"),err=d.getElementById("fm-err");go.disabled=true;err.hidden=true;
+fetch("https://formsubmit.co/ajax/showrav713@gmail.com",{method:"POST",headers:{Accept:"application/json"},body:new FormData(ff)}).then(function(r){return r.json().then(function(j){if(!r.ok||j.success==="false"||j.success===false)throw 0})}).then(function(){ff.reset();ff.hidden=true;d.getElementById("fm-ok").hidden=false}).catch(function(){err.hidden=false}).then(function(){go.disabled=false})});
 // rotating role
 var rs=d.querySelectorAll("#role span"),ri=0,role=d.getElementById("role");
 role.style.width=Math.max.apply(null,[].map.call(rs,function(s){return s.offsetWidth}))+"px";

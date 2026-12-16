@@ -72,7 +72,6 @@ nav .btn{padding:9px 16px;font-size:.8rem}
 .mnu{display:none;width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--bg2);cursor:pointer;flex-direction:column;align-items:center;justify-content:center;gap:5px}
 .mnu i{display:block;width:16px;height:2px;background:var(--ink);transition:transform .3s}
 nav.open .mnu i:first-child{transform:translateY(3.5px) rotate(45deg)}nav.open .mnu i:last-child{transform:translateY(-3.5px) rotate(-45deg)}
-.hero-line{display:none}
 
 /* hero */
 .hero{position:relative;min-height:100svh;padding-top:84px;display:flex;flex-direction:column;overflow:hidden}
@@ -307,9 +306,6 @@ footer{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;paddin
   .me{position:sticky!important}
   .me img{transition:filter .15s linear}
   .hero-top{padding-top:6px}
-  .hero-line{display:block;margin-top:18px;font-size:clamp(1.15rem,4.6vw,2.1rem);line-height:1.22;font-weight:700;letter-spacing:-.02em}
-  .giant{margin-top:22px}
-  .hi h1{display:none}
   .facts{background:color-mix(in srgb,var(--bg) 70%,transparent);backdrop-filter:blur(10px);border:1px solid var(--line);border-radius:22px;padding:18px 22px}
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}.giant .ln span{transform:none}.me{opacity:1}}
@@ -338,7 +334,6 @@ footer{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;paddin
   <div class="hero-top">
     <span class="tag">Media Buying · Shopify · Tracking · Code</span>
   </div>
-  <p class="hero-line" aria-hidden="true">I fix the ad accounts and tracking of e&#8209;commerce brands that are spending money but can't see what's working.</p>
   <h2 class="giant d" aria-hidden="true" id="giant"><span class="ln"><span>Scale · Track</span></span><span class="ln two"><span>&amp; Build</span></span></h2>
   <div class="me" id="me"><img src="me-cutout.png" alt="Md Shadath Hossain, media buyer, tracking expert and Shopify developer" width="700" height="780"></div>
   <div class="hero-bot">

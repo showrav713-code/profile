@@ -1,6 +1,6 @@
 # Md Shadath Hossain – Portfolio
 
-One-page personal portfolio website (Performance Marketer, Dhaka).
+One-page personal portfolio website: media buying, ad account audits, tracking and Shopify for e-commerce brands.
 
 - `index.html` – the whole site (HTML, CSS and JS in one file)
 - `photo.jpg` – profile photo

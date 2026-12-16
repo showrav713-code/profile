@@ -177,6 +177,8 @@ section{padding:clamp(80px,11vw,150px) 0;position:relative}
 .fm-box .btn[type=submit]{margin-top:6px;cursor:pointer;width:100%;justify-content:center}
 .fm-box .btn[disabled]{opacity:.6}
 .fm-err{margin-top:10px;font-size:.85rem;color:var(--acc)}.fm-err a{text-decoration:underline}
+.opt{font-weight:400;color:var(--muted)}
+#fm-svcs input{accent-color:var(--acc)}
 .fm-ok{text-align:center;padding:30px 0}.fm-ok p{color:var(--muted);margin:10px 0 20px}.fm-ok .btn{cursor:pointer}
 body.fm-open{overflow:hidden}
 @media(max-width:640px){.fm-row{grid-template-columns:1fr;gap:0}.fm-box{padding:24px 20px}}
@@ -476,10 +478,10 @@ footer{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;paddin
         <label>Email<input type="email" name="email" required autocomplete="email"></label>
       </div>
       <div class="fm-row">
-        <label>Brand or company<input name="Brand" autocomplete="organization"></label>
-        <label>Store or website link<input type="url" name="Website" placeholder="https://"></label>
+        <label>Brand or company<input name="Brand" autocomplete="organization" required></label>
+        <label>Store or website link <small class="opt">(optional)</small><input type="url" name="Website" placeholder="https://"></label>
       </div>
-      <fieldset><legend>What do you need help with?</legend><span>
+      <fieldset id="fm-svcs"><legend>What do you need help with?</legend><span>
         <label class="ck"><input type="checkbox" name="Services[]" value="Ad account audit" id="fm-svc-audit">Ad account audit</label>
         <label class="ck"><input type="checkbox" name="Services[]" value="Media buying">Media buying</label>
         <label class="ck"><input type="checkbox" name="Services[]" value="Tracking setup">Tracking setup</label>
@@ -487,14 +489,14 @@ footer{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;paddin
         <label class="ck"><input type="checkbox" name="Services[]" value="Website / landing page">Website / landing page</label>
         <label class="ck"><input type="checkbox" name="Services[]" value="Something else">Something else</label>
       </span></fieldset>
-      <fieldset><legend>Ad platforms you use</legend><span><label class="ck"><input type="checkbox" name="Platforms[]" value="Meta">Meta</label><label class="ck"><input type="checkbox" name="Platforms[]" value="Google">Google</label><label class="ck"><input type="checkbox" name="Platforms[]" value="TikTok">TikTok</label><label class="ck"><input type="checkbox" name="Platforms[]" value="None yet">None yet</label></span></fieldset>
       <div class="fm-row">
-        <label>Monthly ad spend<select name="Monthly ad spend"><option value="">Choose one</option><option>Not running ads yet</option><option>Under $5k</option><option>$5k to $20k</option><option>$20k to $50k</option><option>$50k+</option></select></label>
-        <label>When do you want to start?<select name="Start"><option value="">Choose one</option><option>As soon as possible</option><option>Within a month</option><option>In 1 to 3 months</option><option>Just exploring</option></select></label>
+        <label>Monthly ad spend<select name="Monthly ad spend" required><option value="">Choose one</option><option>Not running ads yet</option><option>Under $5k</option><option>$5k to $20k</option><option>$20k to $50k</option><option>$50k+</option></select></label>
+        <label>When do you want to start?<select name="Start" required><option value="">Choose one</option><option>As soon as possible</option><option>Within a month</option><option>In 1 to 3 months</option><option>Just exploring</option></select></label>
       </div>
-      <label>Tell me about your project<textarea name="Project" rows="4" placeholder="What you sell, who you sell to, and what's not working right now."></textarea></label>
-      <label>Anything else I should know?<textarea name="Other details" rows="2"></textarea></label>
-      <label>How did you find me?<select name="Found via"><option value="">Choose one</option><option>LinkedIn</option><option>Google search</option><option>Referral</option><option>Other</option></select></label>
+      <label>Tell me about your project<textarea name="Project" rows="4" required placeholder="What you sell, what you need (ads, tracking, a new Shopify store, a website...), and what's not working right now."></textarea></label>
+      <label>Anything else I should know?<textarea name="Other details" rows="2" required placeholder="Budget, deadline, links, anything that helps."></textarea></label>
+      <label>How did you find me?<select name="Found via" required><option value="">Choose one</option><option>LinkedIn</option><option>Google search</option><option>Referral</option><option>Other</option></select></label>
+      <p class="fm-err" id="fm-svc-err" hidden>Please pick at least one thing you need help with.</p>
       <button class="btn fill" type="submit" id="fm-go">Send request <span class="ar">→</span></button>
       <p class="fm-err" id="fm-err" hidden>Couldn't send. Please email me at <a href="mailto:showrav713@gmail.com">showrav713@gmail.com</a>.</p>
     </form>
@@ -524,7 +526,7 @@ function closeForm(){fm.hidden=true;d.body.classList.remove("fm-open");if(lastFo
 d.querySelectorAll("[data-form]").forEach(function(a){a.addEventListener("click",function(e){e.preventDefault();openForm(a.dataset.form)})});
 fm.querySelectorAll("[data-close]").forEach(function(b){b.addEventListener("click",closeForm)});
 addEventListener("keydown",function(e){if(e.key=="Escape"&&!fm.hidden)closeForm()});
-ff.addEventListener("submit",function(e){e.preventDefault();var go=d.getElementById("fm-go"),err=d.getElementById("fm-err");go.disabled=true;err.hidden=true;
+ff.addEventListener("submit",function(e){e.preventDefault();var se=d.getElementById("fm-svc-err");if(!ff.querySelector("#fm-svcs input:checked")){se.hidden=false;d.getElementById("fm-svcs").scrollIntoView({block:"center",behavior:"smooth"});return}se.hidden=true;var go=d.getElementById("fm-go"),err=d.getElementById("fm-err");go.disabled=true;err.hidden=true;
 fetch("https://formsubmit.co/ajax/showrav713@gmail.com",{method:"POST",headers:{Accept:"application/json"},body:new FormData(ff)}).then(function(r){return r.json().then(function(j){if(!r.ok||j.success==="false"||j.success===false)throw 0})}).then(function(){ff.reset();ff.hidden=true;d.getElementById("fm-ok").hidden=false}).catch(function(){err.hidden=false}).then(function(){go.disabled=false})});
 // rotating role
 var rs=d.querySelectorAll("#role span"),ri=0,role=d.getElementById("role");
